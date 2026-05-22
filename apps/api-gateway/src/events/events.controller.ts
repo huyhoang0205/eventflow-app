@@ -26,7 +26,7 @@ export class EventsController {
 
   //Protected - get my events
   @UseGuards(AuthGuard('jwt'))
-  @Get('/my-events')
+  @Get('my-events')
   findMyEvents(@Request() req: { user: { userId: string } }) {
     return this.eventsService.findMyEvent(req.user.userId);
   }

@@ -22,6 +22,10 @@ export class KafkaModule {
               client: {
                 clientId: KAFKA_CLIENT_ID,
                 brokers: [KAFKA_BROKER],
+                retry: {
+                  initialRetryTime: 300,
+                  retries: 10,
+                },
               },
               consumer: {
                 groupId: consumerGroup ?? KAFKA_CONSUMER_GROUP,

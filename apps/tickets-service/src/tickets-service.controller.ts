@@ -54,7 +54,7 @@ export class TicketsServiceController {
     );
   }
 
-  @Post('event/:eventId')
+  @Get('event/:eventId')
   findEventTicket(
     @Param('eventId', ParseUUIDPipe) eventId: string,
     @Headers('x-user-id') organizerId: string,

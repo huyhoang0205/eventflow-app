@@ -1,8 +1,8 @@
-import { IsInt, IsNotEmpty, IsUUID, Max, Min } from 'class-validator';
+import { IsUUID, IsInt, Min, Max, IsNotEmpty } from 'class-validator';
 
 export class PurchaseTicketDto {
-  @IsUUID('4', { message: 'Ticket code must be a valid UUID' })
-  @IsNotEmpty({ message: 'Event Id is required' })
+  @IsUUID('4', { message: 'Event ID must be a valid UUID' })
+  @IsNotEmpty({ message: 'Event ID is required' })
   eventId: string;
 
   @IsInt({ message: 'Quantity must be an integer' })

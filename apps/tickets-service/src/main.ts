@@ -4,7 +4,9 @@ import { ValidationPipe } from '@nestjs/common';
 import { SERVICES_PORTS } from '@app/common';
 
 async function bootstrap() {
-  const app = await NestFactory.create(TicketsServiceModule);
+  const app = await NestFactory.create(TicketsServiceModule, {
+    logger: ['log', 'error', 'warn', 'debug', 'verbose'],
+  });
 
   // Enable validation
   app.useGlobalPipes(
@@ -16,7 +18,7 @@ async function bootstrap() {
   );
   await app.listen(SERVICES_PORTS.TICKETS_SERVICE);
   console.log(
-    `Auth Service is running on port ${SERVICES_PORTS.TICKETS_SERVICE}`,
+    `Tickets Service is running on port ${SERVICES_PORTS.TICKETS_SERVICE}`,
   );
 }
 bootstrap();

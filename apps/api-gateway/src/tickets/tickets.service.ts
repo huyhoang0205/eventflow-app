@@ -10,7 +10,7 @@ import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class TicketsService {
-  private readonly ticketServiceUrl = `http://localhost:${SERVICES_PORTS.EVENTS_SERVICE}`;
+  private readonly ticketServiceUrl = `http://localhost:${SERVICES_PORTS.TICKETS_SERVICE}`;
 
   constructor(private readonly httpService: HttpService) {}
 
@@ -107,7 +107,7 @@ export class TicketsService {
     try {
       const response = await firstValueFrom(
         this.httpService.get<TicketResponse[]>(
-          `${this.ticketServiceUrl}/${eventId}`,
+          `${this.ticketServiceUrl}/event/${eventId}`,
           {
             headers: { 'x-user-id': organizerId },
           },
